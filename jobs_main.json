@@ -1,0 +1,262 @@
+[
+ {
+  "tag": "ppo_main",
+  "seed": 300,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_main",
+  "seed": 301,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_main",
+  "seed": 302,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_main",
+  "seed": 303,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_main",
+  "seed": 304,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_main",
+  "seed": 305,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_main",
+  "seed": 306,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_main",
+  "seed": 307,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_main",
+  "seed": 308,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_main",
+  "seed": 309,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_main",
+  "seed": 310,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_main",
+  "seed": 311,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "params": {}
+ },
+ {
+  "tag": "ppo_reveal_r3",
+  "seed": 300,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "reveal": true,
+  "params": {}
+ },
+ {
+  "tag": "ppo_reveal_r3",
+  "seed": 301,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "reveal": true,
+  "params": {}
+ },
+ {
+  "tag": "ppo_reveal_r3",
+  "seed": 302,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "reveal": true,
+  "params": {}
+ },
+ {
+  "tag": "ppo_reveal_r3",
+  "seed": 303,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "bias_shift": [
+   0.0,
+   0.9
+  ],
+  "reveal": true,
+  "params": {}
+ }
+]

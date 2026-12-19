@@ -1,0 +1,79 @@
+# Supply-chain resilience under a hidden regime — reproduction package
+
+Code and result files for the paper *Supply Chain Resilience under Non-Stationary
+Demand: Reinforcement Learning as a Policy Laboratory*.
+
+The environment is a two-state hidden Markov demand-and-lead-time process with
+censored observations (unobserved lost sales). A Bayesian belief is tracked exactly;
+the firm chooses an order-up-to target and the share of the order sent to a fast
+supplier. A PPO agent is trained on this environment, and every plug-in benchmark
+rule is tuned on a held-out validation set of seeds before the test paths are used.
+
+## Layout
+
+```
+03_code/        simulation, PPO, benchmarks, tuning, analysis
+05_results/exp/ result files behind every number in the paper
+               final_main2.json   main results (12 seeds, baselines, ablation,
+                                  revealed-regime oracle, shock, policy curves,
+                                  parameter variants)
+               tuning_grid.json   199 baseline configurations (validation + test)
+               shock_paths_r3.json, fig2_data_r3.npz   plotting inputs
+05_results/ppo_main/           12 trained PPO policies (seeds 300-311)
+05_results/ppo_reveal_r3/      4 PPO policies that observe the true regime
+05_results/ppo_var_*/          4 PPO policies per parameter variant
+05_results/bc_init*/           behaviour-cloning initialisations
+```
+
+## Seeds
+
+| role | seeds |
+|---|---|
+| test paths (60, T = 500) | 500-559 |
+| validation paths (50) | 400-449 |
+| baseline tuning | seeds 400-419 (validation), scored on 400-449 |
+| protocol screening | 100-102 and 200-203 |
+| reported PPO policies | 300-311 |
+| revealed-regime oracle | 300-303 |
+
+## Quick start
+
+```bash
+pip install numpy torch scipy matplotlib
+
+# 1. tune all 199 plug-in configurations on the validation seeds (~12 min, CPU)
+python 03_code/tune_baselines.py
+
+# 2. reproduce every number in Tables 2-3 and Figures 2-3 (~10 min, CPU)
+python 03_code/final_analysis2.py
+python 03_code/fig_data2.py
+python 03_code/numbers_sheet.py
+
+# 3. optional: retrain the twelve policies (600k steps each, ~4 min per seed)
+python 03_code/run_batch.py jobs_main.json 5
+python 03_code/run_batch.py jobs_variants.json 5
+```
+
+`final_analysis2.py` reads the policies in `05_results/ppo_main/`,
+`05_results/ppo_reveal_r3/`, `05_results/ppo_var_*/` and the baseline grid in
+`05_results/exp/tuning_grid.json`, and writes `05_results/exp/final_main2.json`.
+Everything runs on CPU.
+
+## Training protocol (fixed before the test paths were used)
+
+* Actor-critic: two hidden layers of 128 tanh units; observation is the normalised
+  vector (on-hand, pipeline, belief, previous sales, 4-period moving average of
+  sales, stockout flag, inventory position).
+* Initialisation: behaviour cloning of the (S)-Belief rule (k = 1.5, fast share 0),
+  followed by a +0.9 shift of the fast-share output bias (initial share ~ 0.45).
+* PPO: 600k steps, Gaussian exploration noise log std -1.5, entropy coefficient
+  0.01, learning rate 3e-4, reward shift 150, discount 0.99, GAE lambda 0.95.
+* Protocol screening (validation seeds only) is described in the paper: without the
+  bias shift 0 of 4 pilot seeds reached the reported region; with it 12 of 12 did.
+
+## Metrics
+
+Average cost per period (holding + 10 per lost unit + purchasing), fill rate,
+share of stockout periods, 5% CVaR of 52-period cost, bullwhip ratio
+Var(Q)/Var(D), mean on-hand stock and mean fast share, evaluated on 60 unseen
+paths of 500 periods with common random numbers.

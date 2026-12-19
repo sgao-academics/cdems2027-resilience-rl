@@ -1,0 +1,274 @@
+[
+ {
+  "tag": "scr_R1",
+  "seed": 200,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ },
+ {
+  "tag": "scr_R1",
+  "seed": 201,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ },
+ {
+  "tag": "scr_R1",
+  "seed": 202,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ },
+ {
+  "tag": "scr_R1",
+  "seed": 203,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ },
+ {
+  "tag": "scr_R2",
+  "seed": 200,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {},
+  "bias_shift": [
+   0.0,
+   0.6
+  ]
+ },
+ {
+  "tag": "scr_R2",
+  "seed": 201,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {},
+  "bias_shift": [
+   0.0,
+   0.6
+  ]
+ },
+ {
+  "tag": "scr_R2",
+  "seed": 202,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {},
+  "bias_shift": [
+   0.0,
+   0.6
+  ]
+ },
+ {
+  "tag": "scr_R2",
+  "seed": 203,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {},
+  "bias_shift": [
+   0.0,
+   0.6
+  ]
+ },
+ {
+  "tag": "scr_R3",
+  "seed": 200,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {},
+  "bias_shift": [
+   0.0,
+   0.9
+  ]
+ },
+ {
+  "tag": "scr_R3",
+  "seed": 201,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {},
+  "bias_shift": [
+   0.0,
+   0.9
+  ]
+ },
+ {
+  "tag": "scr_R3",
+  "seed": 202,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {},
+  "bias_shift": [
+   0.0,
+   0.9
+  ]
+ },
+ {
+  "tag": "scr_R3",
+  "seed": 203,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {},
+  "bias_shift": [
+   0.0,
+   0.9
+  ]
+ },
+ {
+  "tag": "scr_R4",
+  "seed": 200,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init_fast/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ },
+ {
+  "tag": "scr_R4",
+  "seed": 201,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init_fast/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ },
+ {
+  "tag": "scr_R4",
+  "seed": 202,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init_fast/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ },
+ {
+  "tag": "scr_R4",
+  "seed": 203,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init_fast/bc_init.pt",
+  "log_std": -1.5,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ },
+ {
+  "tag": "scr_R5",
+  "seed": 200,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init_fast/bc_init.pt",
+  "log_std": -2.0,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ },
+ {
+  "tag": "scr_R5",
+  "seed": 201,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init_fast/bc_init.pt",
+  "log_std": -2.0,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ },
+ {
+  "tag": "scr_R5",
+  "seed": 202,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init_fast/bc_init.pt",
+  "log_std": -2.0,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ },
+ {
+  "tag": "scr_R5",
+  "seed": 203,
+  "hidden": 128,
+  "rshift": 150,
+  "init_ckpt": "05_results/bc_init_fast/bc_init.pt",
+  "log_std": -2.0,
+  "ent": 0.01,
+  "lr": 0.0003,
+  "total_steps": 600000,
+  "params": {}
+ }
+]
