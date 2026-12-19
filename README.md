@@ -23,6 +23,8 @@ rule is tuned on a held-out validation set of seeds before the test paths are us
 05_results/ppo_reveal_r3/      4 PPO policies that observe the true regime
 05_results/ppo_var_*/          4 PPO policies per parameter variant
 05_results/bc_init*/           behaviour-cloning initialisations
+supplementary/                 Supplementary Material (Tables S1-S4: protocol screening,
+                               per-seed results, reproduction notes)
 ```
 
 ## Seeds
