@@ -19,12 +19,15 @@ rule is tuned on a held-out validation set of seeds before the test paths are us
                                   parameter variants)
                tuning_grid.json   199 baseline configurations (validation + test)
                shock_paths_r3.json, fig2_data_r3.npz   plotting inputs
+               sm_extras.json     validation-side metrics and initialisation diagnostics
+               screening_*.json   validation / test means of the screening protocols
+               belief_diag.json   belief quality by regime
 05_results/ppo_main/           12 trained PPO policies (seeds 300-311)
 05_results/ppo_reveal_r3/      4 PPO policies that observe the true regime
 05_results/ppo_var_*/          4 PPO policies per parameter variant
+05_results/scr_*/              screening checkpoints (P1-P5, Q1-Q3, R1-R5)
 05_results/bc_init*/           behaviour-cloning initialisations
-supplementary/                 Supplementary Material (Tables S1-S4: protocol screening,
-                               per-seed results, reproduction notes)
+supplementary/                 Supplementary Material (Sections S1-S13, Tables S1-S13)
 ```
 
 ## Seeds
@@ -33,10 +36,11 @@ supplementary/                 Supplementary Material (Tables S1-S4: protocol sc
 |---|---|
 | test paths (60, T = 500) | 500-559 |
 | validation paths (50) | 400-449 |
-| baseline tuning | seeds 400-419 (validation), scored on 400-449 |
-| protocol screening | 100-102 and 200-203 |
+| baseline tuning | 400-449 (50 validation paths) |
+| protocol screening | 100-102 (rounds P, Q) and 200-203 (round R) |
 | reported PPO policies | 300-311 |
 | revealed-regime oracle | 300-303 |
+| behaviour-cloning data | 1000-1059 (60 episodes) |
 
 ## Quick start
 
@@ -46,8 +50,11 @@ pip install numpy torch scipy matplotlib
 # 1. tune all 199 plug-in configurations on the validation seeds (~12 min, CPU)
 python 03_code/tune_baselines.py
 
-# 2. reproduce every number in Tables 2-3 and Figures 2-3 (~10 min, CPU)
+# 2. reproduce every number in Tables 2-3, Figures 2-3 and Tables S4, S6-S11
+#    (~12 min for final_analysis2.py, ~4 min for sm_extras.py, CPU)
 python 03_code/final_analysis2.py
+python 03_code/sm_extras.py
+python 03_code/_belief_diag.py
 python 03_code/fig_data2.py
 python 03_code/numbers_sheet.py
 
@@ -61,7 +68,7 @@ python 03_code/run_batch.py jobs_variants.json 5
 `05_results/exp/tuning_grid.json`, and writes `05_results/exp/final_main2.json`.
 Everything runs on CPU.
 
-## Training protocol (fixed before the test paths were used)
+## Training protocol
 
 * Actor-critic: two hidden layers of 128 tanh units; observation is the normalised
   vector (on-hand, pipeline, belief, previous sales, 4-period moving average of
@@ -70,8 +77,10 @@ Everything runs on CPU.
   followed by a +0.9 shift of the fast-share output bias (initial share ~ 0.45).
 * PPO: 600k steps, Gaussian exploration noise log std -1.5, entropy coefficient
   0.01, learning rate 3e-4, reward shift 150, discount 0.99, GAE lambda 0.95.
-* Protocol screening (validation seeds only) is described in the paper: without the
-  bias shift 0 of 4 pilot seeds reached the reported region; with it 12 of 12 did.
+* Protocol screening (13 candidates, 3-4 seeds each) is documented in Supplementary
+  Material S4 (Table S5). The chosen protocol, R3, has the lowest mean cost on the
+  validation paths and on the test paths, which rank the candidates identically; the
+  twelve reported policies are new seeds (300-311) trained under R3.
 
 ## Metrics
 
