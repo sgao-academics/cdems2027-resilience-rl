@@ -22,12 +22,19 @@ rule is tuned on a held-out validation set of seeds before the test paths are us
                sm_extras.json     validation-side metrics and initialisation diagnostics
                screening_*.json   validation / test means of the screening protocols
                belief_diag.json   belief quality by regime
+               occupancy.json     belief occupancy and the target set along realised
+                                  paths (Table S14)
+               onpath_hump.json   the 5-unit hump rule applied seed by seed on the
+                                  realised paths (Table S15)
+               pf_lower_bound.json  clairvoyant (perfect-foresight) lower bound
+                                  for the 60 test paths (S14)
 05_results/ppo_main/           12 trained PPO policies (seeds 300-311)
 05_results/ppo_reveal_r3/      4 PPO policies that observe the true regime
 05_results/ppo_var_*/          4 PPO policies per parameter variant
 05_results/scr_*/              screening checkpoints (P1-P5, Q1-Q3, R1-R5)
 05_results/bc_init*/           behaviour-cloning initialisations
-supplementary/                 Supplementary Material (Sections S1-S13, Tables S1-S13)
+supplementary/                 Supplementary Material (Sections S1-S14, Tables S1-S15,
+                               Figures S1-S2)
 ```
 
 ## Seeds
@@ -50,13 +57,19 @@ pip install numpy torch scipy matplotlib
 # 1. tune all 199 plug-in configurations on the validation seeds (~12 min, CPU)
 python 03_code/tune_baselines.py
 
-# 2. reproduce every number in Tables 2-3, Figures 2-3 and Tables S4, S6-S11
-#    (~12 min for final_analysis2.py, ~4 min for sm_extras.py, CPU)
+# 2. reproduce every number in Table 1, the data behind Figures 1-2 and
+#    Tables S4, S6-S12 (~12 min for final_analysis2.py, ~4 min for sm_extras.py, CPU)
 python 03_code/final_analysis2.py
 python 03_code/sm_extras.py
 python 03_code/_belief_diag.py
 python 03_code/fig_data2.py
 python 03_code/numbers_sheet.py
+
+# 2b. Section S14: clairvoyant lower bound (~4 s), belief occupancy (~1 min) and
+#     the per-seed hump on the realised paths (~1 min); CPU
+python 03_code/_pf_lower_bound.py
+python 03_code/_occupancy.py
+python 03_code/_onpath_hump.py
 
 # 3. optional: retrain the twelve policies (600k steps each, ~4 min per seed)
 python 03_code/run_batch.py jobs_main.json 5
